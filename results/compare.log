@@ -1,0 +1,84 @@
+﻿python : 
+At line:1 char:414
++ ... t=Get-Date; python steps/3_compare.py --adapter adapters/n21-lora --b ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   8%|▊         | 26/311 [00:00<00:01, 175.27it/s]
+Loading weights:  14%|█▍        | 44/311 [00:00<00:01, 136.99it/s]
+Loading weights:  24%|██▍       | 75/311 [00:00<00:01, 195.92it/s]
+Loading weights:  32%|███▏      | 100/311 [00:00<00:01, 207.80it/s]
+Loading weights:  46%|████▋     | 144/311 [00:00<00:00, 263.30it/s]
+Loading weights:  55%|█████▌    | 172/311 [00:00<00:00, 219.54it/s]
+Loading weights:  63%|██████▎   | 196/311 [00:01<00:00, 163.64it/s]
+Loading weights:  79%|███████▉  | 246/311 [00:01<00:00, 230.25it/s]
+Loading weights: 100%|██████████| 311/311 [00:01<00:00, 262.53it/s]
+
+[1m== base · tool · zero ==[0m
+  [tool/zero] round 1: 13/60 episodes done · 66s
+  [tool/zero] round 2: 60/60 episodes done · 98s
+
+[1m== base · tool · few ==[0m
+  [tool/few] round 1: 3/60 episodes done · 79s
+  [tool/few] round 2: 56/60 episodes done · 140s
+  [tool/few] round 3: 58/60 episodes done · 145s
+  [tool/few] round 4: 60/60 episodes done · 147s
+
+[1m== base · sql · few ==[0m
+  [sql/few] round 1: 60/60 episodes done · 28s
+Could not reach the Hub ([WinError 10054] An existing connection was forcibly closed by the remote host). Using cached 
+commit hash for 'Qwen/Qwen3-0.6B'.
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting GET 
+https://huggingface.co/api/models/Qwen/Qwen3-0.6B/tree/main/additional_chat_templates
+Retrying in 1s [Retry 1/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting GET 
+https://huggingface.co/api/models/Qwen/Qwen3-0.6B/tree/main/additional_chat_templates
+Retrying in 2s [Retry 2/5].
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   5%|▌         | 16/311 [00:00<00:02, 127.30it/s]
+Loading weights:   9%|▉         | 29/311 [00:00<00:02, 111.84it/s]
+Loading weights:  13%|█▎        | 41/311 [00:00<00:02, 110.69it/s]
+Loading weights:  17%|█▋        | 53/311 [00:00<00:02, 94.89it/s] 
+Loading weights:  21%|██        | 64/311 [00:00<00:02, 99.35it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 488.11it/s]
+
+[1m== adapted · tool · zero ==[0m
+  [tool/zero] round 1: 0/60 episodes done · 123s
+  [tool/zero] round 2: 37/60 episodes done · 254s
+  [tool/zero] round 3: 43/60 episodes done · 294s
+  [tool/zero] round 4: 51/60 episodes done · 332s
+  [tool/zero] round 5: 60/60 episodes done · 351s
+
+[1m== adapted · sql · few ==[0m
+  [sql/few] round 1: 60/60 episodes done · 152s
+
+| run | contract | mode | pass^1 | pass^k | format | prompt tok/call | tok/solved | label |
+|---|---|---|---|---|---|---|---|---|
+| base-tool-zero | tool | zero | 0.18 | 0.15 | 1.00 | 947 | 9494 | live |
+| base-tool-few | tool | few | 0.38 | 0.35 | 1.00 | 1922 | 10432 | live |
+| base-sql-few | sql | few | 0.33 | 0.10 | 0.67 | 471 | 1511 | live |
+| adapted-tool-zero | tool | zero | 0.92 | 0.85 | 1.00 | 1035 | 3284 | live |
+| adapted-sql-few | sql | few | 0.47 | 0.45 | 1.00 | 471 | 1091 | live |
+{
+ "trained_contract": "tool",
+ "best_base_prompt": "few",
+ "k": 3,
+ "pass_k": {
+  "base_best": 0.35,
+  "adapted": 0.85
+ },
+ "tokens_per_solved": {
+  "base_best": 10432,
+  "adapted": 3284
+ },
+ "regression": {
+  "contract": "sql",
+  "base": 0.1,
+  "adapted": 0.45,
+  "delta": 0.35
+ }
+}
+WALL_MIN=13.3811675783333
